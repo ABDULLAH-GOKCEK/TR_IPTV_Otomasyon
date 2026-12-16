@@ -167,18 +167,20 @@ async def validate_all(candidates):
 
 
 def build_m3u(healthy, candidates):
-    lines = ["#EXTM3U", 'x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"']
+    lines = ['#EXTM3U x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"']
     for index, channel in enumerate(CHANNELS, 1):
+        name = channel["name"].strip()
+        logo = channel["logo"].strip()
         if not healthy[channel["name"]]:
-            logging.warning("No live result: keeping reviewed fallback for %s", channel["name"])
+            logging.warning("No live result: keeping reviewed fallback for %s", name)
             urls = candidates[channel["name"]]
             if not urls:
-                raise RuntimeError(f"No fallback candidate for {channel['name']}")
+                raise RuntimeError(f"No fallback candidate for {name}")
             selected_url = urls[0]
         else:
             selected_url = healthy[channel["name"]][0].url
         lines.extend([
-            f'#EXTINF:-1 tvg-id="{index}" tvg-name="{channel["name"]}" tvg-logo="{channel["logo"]}" group-title="TR Ulusal",{channel["name"]}',
+            f'#EXTINF:-1 tvg-id="{index}" tvg-name="{name}" tvg-logo="{logo}" group-title="TR Ulusal",{name}',
             selected_url,
         ])
     return "\n".join(lines) + "\n"

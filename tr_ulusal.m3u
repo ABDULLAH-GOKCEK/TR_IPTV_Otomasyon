@@ -1,5 +1,4 @@
-#EXTM3U
-x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"
+#EXTM3U x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"
 #EXTINF:-1 tvg-id="1" tvg-name="TRT 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/1/1c/TRT_1_logo.svg" group-title="TR Ulusal",TRT 1
 https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="2" tvg-name="ATV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Atv_logo.svg/512px-Atv_logo.svg.png" group-title="TR Ulusal",ATV
