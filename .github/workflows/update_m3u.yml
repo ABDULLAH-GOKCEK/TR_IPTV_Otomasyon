@@ -21,9 +21,9 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest -v
       - run: python update_playlist.py
-      - name: Verify exactly 17 channels
+      - name: Verify 17-channel playlist structure
         run: |
-          python -c "import re; s=open('tr_ulusal.m3u',encoding='utf-8').read(); n=len(re.findall(r'^#EXTINF:',s,re.M)); assert n == 17, n"
+          python -c "import re; s=open('tr_ulusal.m3u',encoding='utf-8').read(); names=re.findall(r'tvg-name=\"([^\"]+)\"',s); assert len(set(names)) == 17, len(set(names)); assert s.startswith('#EXTM3U url-tvg='); assert 17 <= len(names) <= 34, len(names)"
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"

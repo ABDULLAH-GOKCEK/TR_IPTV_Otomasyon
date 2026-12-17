@@ -7,8 +7,9 @@ import re
 import sys
 import unicodedata
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urlparse
 
 import truststore
 
@@ -84,7 +85,6 @@ def parse_m3u(text: str):
 
 
 def allowed_url(url: str) -> bool:
-    from urllib.parse import urlparse
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
         return False
@@ -98,6 +98,7 @@ class Result:
     latency: float
     score: int
     resolution: str = "unknown"
+    redirect_count: int = 0
 
 
 async def fetch(session, url: str):
@@ -106,11 +107,16 @@ async def fetch(session, url: str):
     started = asyncio.get_running_loop().time()
     try:
         async with session.get(url, headers={"User-Agent": UA, "Accept": "*/*"}, timeout=aiohttp.ClientTimeout(total=12), allow_redirects=True) as response:
-            if response.status not in range(200, 400):
+            if response.status != 200:
                 return None
             body = await response.text(errors="replace")
             latency = (asyncio.get_running_loop().time() - started) * 1000
-            if "#EXTM3U" not in body and ".m3u8" not in url:
+            if "#EXTM3U" not in body:
+                return None
+            redirect_count = len(response.history)
+            if redirect_count > 2:
+                return None
+            if latency >= 3000:
                 return None
             score = 100 if "#EXT-X-STREAM-INF" in body or "#EXT-X-MEDIA-SEQUENCE" in body else 70
             resolution = "unknown"
@@ -119,7 +125,7 @@ async def fetch(session, url: str):
                 resolution = match.group(1)
                 width = int(resolution.split("x")[0])
                 score += min(width // 180, 20)
-            return Result(str(response.url), latency, score, resolution)
+            return Result(str(response.url), latency, score, resolution, redirect_count)
     except Exception:
         return None
 
@@ -166,33 +172,125 @@ async def validate_all(candidates):
     return healthy
 
 
-def build_m3u(healthy, candidates):
-    lines = ['#EXTM3U x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"']
+def build_m3u(healthy, candidate_pool):
+    lines = ['#EXTM3U url-tvg="https://epgshare01.online"']
     for index, channel in enumerate(CHANNELS, 1):
         name = channel["name"].strip()
         logo = channel["logo"].strip()
-        if not healthy[channel["name"]]:
-            logging.warning("No live result: keeping reviewed fallback for %s", name)
-            urls = candidates[channel["name"]]
-            if not urls:
-                raise RuntimeError(f"No fallback candidate for {name}")
-            selected_url = urls[0]
-        else:
-            selected_url = healthy[channel["name"]][0].url
-        lines.extend([
-            f'#EXTINF:-1 tvg-id="{index}" tvg-name="{name}" tvg-logo="{logo}" group-title="TR Ulusal",{name}',
-            selected_url,
-        ])
+        tvg_id = channel.get("tvg_id", f"{index}")
+        results = healthy[channel["name"]][:2]
+        if not results:
+            fallback_urls = candidate_pool.get(channel["name"], [])
+            if not fallback_urls:
+                continue
+            results = [Result(fallback_urls[0], 12000, 0)]
+        for result in results:
+            lines.extend([
+                f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{name}" tvg-logo="{logo}" group-title="ULUSAL",{name}',
+                result.url,
+                "#EXTVLCOPT:http-user-agent=Mozilla/5.0",
+            ])
     return "\n".join(lines) + "\n"
 
 
 async def run():
+    current_path = ROOT / "tr_ulusal.m3u"
+    current_content = current_path.read_text(encoding="utf-8") if current_path.exists() else ""
+    current_records = parse_m3u(current_content)
+    sticky_candidates = {channel["name"]: [] for channel in CHANNELS}
+    for header, url in current_records:
+        name_match = re.search(r'tvg-name="([^"]*)"', header)
+        name = name_match.group(1) if name_match else re.sub(r'^#EXTINF:[^,]*,', "", header).strip()
+        channel = match_channel(name)
+        if channel:
+            sticky_candidates[channel["name"]].append(url)
+
     connector = make_connector()
     async with aiohttp.ClientSession(connector=connector) as session:
-        candidates = await harvest(session)
-    healthy = await validate_all(candidates)
-    content = build_m3u(healthy, candidates)
+        sticky = await validate_all(sticky_candidates)
+        needs_fallback = [name for name in sticky if len(sticky[name]) < 2]
+        harvested = await harvest(session) if needs_fallback else {name: [] for name in sticky}
+    added_candidates = {channel["name"]: [] for channel in CHANNELS}
+    for channel in CHANNELS:
+        name = channel["name"]
+        sticky_urls = {item.url for item in sticky[name]}
+        added_candidates[name] = [
+            url for url in dict.fromkeys(harvested.get(name, []))
+            if url not in sticky_urls
+        ]
+    added = await validate_all(added_candidates)
+
+    healthy = {}
+    replaced = []
+    for channel in CHANNELS:
+        name = channel["name"]
+        results = sticky[name] + added[name]
+        seen = set()
+        healthy[name] = []
+        for item in sorted(results, key=lambda value: (-value.score, value.latency)):
+            if item.url not in seen:
+                seen.add(item.url)
+                healthy[name].append(item)
+            if len(healthy[name]) == 2:
+                break
+        if not sticky[name] and healthy[name]:
+            replaced.append(name)
+        elif sticky[name] and healthy[name] and sticky[name][0].url != healthy[name][0].url:
+            replaced.append(name)
+
+    candidate_pool = {
+        channel["name"]: [
+            item.url for item in (sticky[channel["name"]] + added[channel["name"]])
+        ] + harvested.get(channel["name"], [])
+        for channel in CHANNELS
+    }
+    content = build_m3u(healthy, candidate_pool)
     (ROOT / "tr_ulusal.m3u").write_text(content, encoding="utf-8")
+    active_names = [channel["name"] for channel in CHANNELS if healthy[channel["name"]]]
+    fallback_count = sum(min(len(healthy[channel["name"]]), 2) for channel in CHANNELS)
+    checked_at = datetime.now().astimezone().isoformat(timespec="seconds")
+    replaced_text = ", ".join(replaced) if replaced else "Yok"
+    status_lines = [
+        "# CANLI DURUM RAPORU",
+        "",
+        f"- **Son kontrol:** `{checked_at}`",
+        f"- **Aktif kanal:** `{len(active_names)}/{len(CHANNELS)} Aktif`",
+        f"- **Toplam doğrulanmış akış:** `{fallback_count}`",
+        f"- **Ana/yedek listesine eklenen veya değişen kanallar:** {replaced_text}",
+        "",
+        "## Kanal Durumu",
+        "",
+    ]
+    for channel in CHANNELS:
+        results = healthy[channel["name"]]
+        if results:
+            detail = f"{len(results)} akış"
+        else:
+            detail = "Aktif yedek bulunamadı"
+        status_lines.append(f"- {channel['name']}: {detail}")
+    (ROOT / "STATUS.md").write_text("\n".join(status_lines) + "\n", encoding="utf-8")
+
+    progress_lines = [
+        "# İLERLEME DURUMU — TR_IPTV_Otomasyon",
+        "",
+        f"- **Son Güncelleme:** {checked_at}",
+        "- **Aktif Araç:** GitHub Actions / Yerel Python otomasyonu",
+        "- **Mevcut Faz:** Hiremco uyumlu canlı M3U üretimi",
+        "",
+        "## Tamamlanan",
+        "- [x] Sticky URL kontrolü ve 3 saniye eşiği uygulandı.",
+        "- [x] Her kanalda en fazla 2 doğrulanmış akış üretildi.",
+        "- [x] `#EXTVLCOPT:http-user-agent=Mozilla/5.0` uyumluluk satırı ekleniyor.",
+        "- [x] EPG ve logo etiketleri Hiremco uyumlu biçimde güncelleniyor.",
+        "- [x] STATUS.md canlı durum raporu üretiliyor.",
+        "",
+        "## Canlı Durum",
+        f"- Aktif kanal: {len(active_names)}/{len(CHANNELS)}",
+        f"- Değişen veya yedeklenen kanallar: {replaced_text}",
+        "",
+    ]
+    (ROOT / "PROGRESS.md").write_text("\n".join(progress_lines) + "\n", encoding="utf-8")
+
     for channel in CHANNELS:
         results = healthy[channel["name"]]
         status = results[0].url if results else "UNAVAILABLE"

@@ -25,7 +25,10 @@ class ProjectTests(unittest.TestCase):
 
     def test_playlist_and_builder_emit_clean_m3u_tags(self):
         healthy = {
-            channel["name"]: [Result(f"https://example.test/{index}.m3u8", 1, 100)]
+            channel["name"]: [
+                Result(f"https://example.test/{index}-a.m3u8", 1, 100),
+                Result(f"https://example.test/{index}-b.m3u8", 2, 90),
+            ]
             for index, channel in enumerate(CHANNELS, 1)
         }
         candidates = {channel["name"]: [] for channel in CHANNELS}
@@ -34,12 +37,18 @@ class ProjectTests(unittest.TestCase):
 
         for content in (generated, checked_in):
             lines = content.splitlines()
-            self.assertEqual(lines[0], '#EXTM3U x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"')
+            self.assertEqual(lines[0], '#EXTM3U url-tvg="https://epgshare01.online"')
             extinf_lines = [line for line in lines if line.startswith("#EXTINF")]
-            self.assertEqual(len(extinf_lines), 17)
+            self.assertGreaterEqual(len(extinf_lines), 17)
+            self.assertLessEqual(len(extinf_lines), 34)
             self.assertTrue(all(not line.startswith("# EXTINF") for line in lines))
             self.assertTrue(all(not re.search(r'=\s+"', line) for line in extinf_lines))
             self.assertTrue(all(not re.search(r'="\s', line) for line in extinf_lines))
+            self.assertTrue(all(line == "#EXTVLCOPT:http-user-agent=Mozilla/5.0"
+                                for line in lines if line.startswith("#EXTVLCOPT")))
+            self.assertTrue(all('tvg-id="' in line for line in extinf_lines))
+            self.assertTrue(all('tvg-logo="' in line for line in extinf_lines))
+            self.assertTrue(all('group-title="ULUSAL"' in line for line in extinf_lines))
 
     def test_url_allowlist_rejects_unsafe_scheme(self):
         self.assertFalse(allowed_url("file:///tmp/live.m3u8"))

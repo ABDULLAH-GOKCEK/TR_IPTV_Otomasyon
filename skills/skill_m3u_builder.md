@@ -1,3 +1,3 @@
 # skill_m3u_builder
 
-Ranks the first healthy candidate per channel and writes 17 records in the required fixed order with `tvg-id`, `tvg-name`, `tvg-logo`, and `group-title`.
+Her kanal için en yüksek puanlı en fazla 2 akışı kesin 1-17 sırasıyla ardışık ekler. Hiremco uyumluluğu için her akışın altına `#EXTVLCOPT:http-user-agent=Mozilla/5.0` yazılır. EPG başlığı `url-tvg` ve grup `ULUSAL` olur.

@@ -1,35 +1,52 @@
-#EXTM3U x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"
-#EXTINF:-1 tvg-id="1" tvg-name="TRT 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/1/1c/TRT_1_logo.svg" group-title="TR Ulusal",TRT 1
+#EXTM3U url-tvg="https://epgshare01.online"
+#EXTINF:-1 tvg-id="TRT1.tr@HD" tvg-name="TRT 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/1/1c/TRT_1_logo.svg" group-title="ULUSAL",TRT 1
 https://tv-trt1.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="2" tvg-name="ATV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Atv_logo.svg/512px-Atv_logo.svg.png" group-title="TR Ulusal",ATV
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="ATV.tr@SD" tvg-name="ATV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Atv_logo.svg/512px-Atv_logo.svg.png" group-title="ULUSAL",ATV
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8
-#EXTINF:-1 tvg-id="3" tvg-name="KANAL D" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Kanal_D_logo.svg/512px-Kanal_D_logo.svg.png" group-title="TR Ulusal",KANAL D
-https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3
-#EXTINF:-1 tvg-id="4" tvg-name="SHOW TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Show_TV_logo.svg/512px-Show_TV_logo.svg.png" group-title="TR Ulusal",SHOW TV
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="KanalD.tr@SD" tvg-name="KANAL D" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Kanal_D_logo.svg/512px-Kanal_D_logo.svg.png" group-title="ULUSAL",KANAL D
+https://demiroren.daioncdn.net/kanald/kanald.m3u8
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="ShowTV.tr@SD" tvg-name="SHOW TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Show_TV_logo.svg/512px-Show_TV_logo.svg.png" group-title="ULUSAL",SHOW TV
 https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8
-#EXTINF:-1 tvg-id="5" tvg-name="STAR TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Star_TV_logo.svg/512px-Star_TV_logo.svg.png" group-title="TR Ulusal",STAR TV
-https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5
-#EXTINF:-1 tvg-id="6" tvg-name="BEYAZ TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Beyaz_TV_logo.svg/512px-Beyaz_TV_logo.svg.png" group-title="TR Ulusal",BEYAZ TV
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="StarTV.tr@SD" tvg-name="STAR TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Star_TV_logo.svg/512px-Star_TV_logo.svg.png" group-title="ULUSAL",STAR TV
+https://dogus.daioncdn.net/startv/startv_720p.m3u8
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="BeyazTV.tr@SD" tvg-name="BEYAZ TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Beyaz_TV_logo.svg/512px-Beyaz_TV_logo.svg.png" group-title="ULUSAL",BEYAZ TV
 https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8
-#EXTINF:-1 tvg-id="7" tvg-name="KANAL 7" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Kanal_7_logo.svg/512px-Kanal_7_logo.svg.png" group-title="TR Ulusal",KANAL 7
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="Kanal7.tr@SD" tvg-name="KANAL 7" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Kanal_7_logo.svg/512px-Kanal_7_logo.svg.png" group-title="ULUSAL",KANAL 7
 https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8
-#EXTINF:-1 tvg-id="8" tvg-name="TV8" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Tv8_logo.svg/512px-Tv8_logo.svg.png" group-title="TR Ulusal",TV8
-https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3
-#EXTINF:-1 tvg-id="9" tvg-name="TRT HABER" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/TRT_Haber_logo.svg/512px-TRT_Haber_logo.svg.png" group-title="TR Ulusal",TRT HABER
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="TV8.tr@SD" tvg-name="TV8" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Tv8_logo.svg/512px-Tv8_logo.svg.png" group-title="ULUSAL",TV8
+https://tv8.daioncdn.net/tv8/tv8.m3u8
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="TRTHaber.tr@SD" tvg-name="TRT HABER" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/TRT_Haber_logo.svg/512px-TRT_Haber_logo.svg.png" group-title="ULUSAL",TRT HABER
 https://tv-trthaber.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="10" tvg-name="ATV HABER (A Haber)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/A_Haber_logo.svg/512px-A_Haber_logo.svg.png" group-title="TR Ulusal",ATV HABER (A Haber)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="AHaber.tr@SD" tvg-name="ATV HABER (A Haber)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/A_Haber_logo.svg/512px-A_Haber_logo.svg.png" group-title="ULUSAL",ATV HABER (A Haber)
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8
-#EXTINF:-1 tvg-id="11" tvg-name="CNN TÜRK" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/CNN_T%C3%BCrk_logo.svg/512px-CNN_T%C3%BCrk_logo.svg.png" group-title="TR Ulusal",CNN TÜRK
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="CNNTurk.tr@SD" tvg-name="CNN TÜRK" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/CNN_T%C3%BCrk_logo.svg/512px-CNN_T%C3%BCrk_logo.svg.png" group-title="ULUSAL",CNN TÜRK
 http://85.117.61.84/cnnturk/index.m3u8
-#EXTINF:-1 tvg-id="12" tvg-name="ÜLKE TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Ulke_TV_logo.svg/512px-Ulke_TV_logo.svg.png" group-title="TR Ulusal",ÜLKE TV
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="UlkeTV.tr@SD" tvg-name="ÜLKE TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Ulke_TV_logo.svg/512px-Ulke_TV_logo.svg.png" group-title="ULUSAL",ÜLKE TV
 http://217.174.229.138:8000/play/a0el
-#EXTINF:-1 tvg-id="13" tvg-name="TGRT HABER" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/TGRT_Haber_logo.svg/512px-TGRT_Haber_logo.svg.png" group-title="TR Ulusal",TGRT HABER
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="TGRTHaber.tr@SD" tvg-name="TGRT HABER" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/TGRT_Haber_logo.svg/512px-TGRT_Haber_logo.svg.png" group-title="ULUSAL",TGRT HABER
 https://canli.tgrthaber.com/tgrt.m3u8
-#EXTINF:-1 tvg-id="14" tvg-name="NTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/NTV_Turkey_logo.svg/512px-NTV_Turkey_logo.svg.png" group-title="TR Ulusal",NTV
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="NTV.tr@SD" tvg-name="NTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/NTV_Turkey_logo.svg/512px-NTV_Turkey_logo.svg.png" group-title="ULUSAL",NTV
 https://dogus.daioncdn.net/ntv/ntv.m3u8
-#EXTINF:-1 tvg-id="15" tvg-name="TRT SPOR" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/TRT_Spor_logo.svg/512px-TRT_Spor_logo.svg.png" group-title="TR Ulusal",TRT SPOR
-https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor
-#EXTINF:-1 tvg-id="16" tvg-name="ATV SPOR (A Spor)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/A_Spor_logo.svg/512px-A_Spor_logo.svg.png" group-title="TR Ulusal",ATV SPOR (A Spor)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="TRTSpor.tr@SD" tvg-name="TRT SPOR" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/TRT_Spor_logo.svg/512px-TRT_Spor_logo.svg.png" group-title="ULUSAL",TRT SPOR
+https://tv-trtspor1.medya.trt.com.tr/master.m3u8
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="ASpor.tr@SD" tvg-name="ATV SPOR (A Spor)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/A_Spor_logo.svg/512px-A_Spor_logo.svg.png" group-title="ULUSAL",ATV SPOR (A Spor)
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8
-#EXTINF:-1 tvg-id="17" tvg-name="TV 8.5" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Tv8.5_logo.svg/512px-Tv8.5_logo.svg.png" group-title="TR Ulusal",TV 8.5
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="TV85.tr@SD" tvg-name="TV 8.5" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Tv8.5_logo.svg/512px-Tv8.5_logo.svg.png" group-title="ULUSAL",TV 8.5
 https://tv8.daioncdn.net/tv85/tv85.m3u8
+#EXTVLCOPT:http-user-agent=Mozilla/5.0

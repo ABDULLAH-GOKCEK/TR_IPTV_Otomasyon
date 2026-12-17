@@ -1,3 +1,3 @@
 # skill_stream_validator
 
-Performs bounded concurrent GET requests with a browser User-Agent. A candidate passes only if it returns 2xx/3xx, serves a valid HLS manifest, and exposes a valid child manifest or media segment.
+Mevcut listeyi önce kontrol eder. HTTP 200, geçerli `#EXTM3U`, 3 saniye altı yanıt ve en fazla 2 yönlendirme koşullarını geçen akışı Sticky URL olarak korur. Sadece kırılan veya yavaşlanan kanallar için kaynak taraması tetiklenir.
