@@ -3,16 +3,16 @@
 https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="ATV.tr@SD" tvg-name="ATV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Atv_logo.svg/512px-Atv_logo.svg.png" group-title="ULUSAL",ATV
-https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8
+http://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_360p.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="KanalD.tr@SD" tvg-name="KANAL D" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Kanal_D_logo.svg/512px-Kanal_D_logo.svg.png" group-title="ULUSAL",KANAL D
-https://demiroren.daioncdn.net/kanald/kanald.m3u8
+https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="ShowTV.tr@SD" tvg-name="SHOW TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Show_TV_logo.svg/512px-Show_TV_logo.svg.png" group-title="ULUSAL",SHOW TV
 https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="StarTV.tr@SD" tvg-name="STAR TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Star_TV_logo.svg/512px-Star_TV_logo.svg.png" group-title="ULUSAL",STAR TV
-https://dogus.daioncdn.net/startv/startv_720p.m3u8
+https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="BeyazTV.tr@SD" tvg-name="BEYAZ TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Beyaz_TV_logo.svg/512px-Beyaz_TV_logo.svg.png" group-title="ULUSAL",BEYAZ TV
 https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8
@@ -21,7 +21,7 @@ https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8
 https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="TV8.tr@SD" tvg-name="TV8" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Tv8_logo.svg/512px-Tv8_logo.svg.png" group-title="ULUSAL",TV8
-https://tv8.daioncdn.net/tv8/tv8.m3u8
+https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="TRTHaber.tr@SD" tvg-name="TRT HABER" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/TRT_Haber_logo.svg/512px-TRT_Haber_logo.svg.png" group-title="ULUSAL",TRT HABER
 https://tv-trthaber.medya.trt.com.tr/master.m3u8
@@ -39,10 +39,13 @@ http://217.174.229.138:8000/play/a0el
 https://canli.tgrthaber.com/tgrt.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="NTV.tr@SD" tvg-name="NTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/NTV_Turkey_logo.svg/512px-NTV_Turkey_logo.svg.png" group-title="ULUSAL",NTV
+https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+#EXTINF:-1 tvg-id="NTV.tr@SD" tvg-name="NTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/NTV_Turkey_logo.svg/512px-NTV_Turkey_logo.svg.png" group-title="ULUSAL",NTV
 https://dogus.daioncdn.net/ntv/ntv.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="TRTSpor.tr@SD" tvg-name="TRT SPOR" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/TRT_Spor_logo.svg/512px-TRT_Spor_logo.svg.png" group-title="ULUSAL",TRT SPOR
-https://tv-trtspor1.medya.trt.com.tr/master.m3u8
+https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="ASpor.tr@SD" tvg-name="ATV SPOR (A Spor)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/A_Spor_logo.svg/512px-A_Spor_logo.svg.png" group-title="ULUSAL",ATV SPOR (A Spor)
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8
