@@ -3,10 +3,10 @@
 https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="ATV.tr@SD" tvg-name="ATV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Atv_logo.svg/512px-Atv_logo.svg.png" group-title="ULUSAL",ATV
-https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8
+http://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_360p.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="ATV.tr@SD" tvg-name="ATV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Atv_logo.svg/512px-Atv_logo.svg.png" group-title="ULUSAL",ATV
-http://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_360p.m3u8
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="KanalD.tr@SD" tvg-name="KANAL D" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Kanal_D_logo.svg/512px-Kanal_D_logo.svg.png" group-title="ULUSAL",KANAL D
 https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3
@@ -42,10 +42,10 @@ http://217.174.229.138:8000/play/a0el
 https://canli.tgrthaber.com/tgrt.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="NTV.tr@SD" tvg-name="NTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/NTV_Turkey_logo.svg/512px-NTV_Turkey_logo.svg.png" group-title="ULUSAL",NTV
-https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web
+https://dogus.daioncdn.net/ntv/ntv.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="NTV.tr@SD" tvg-name="NTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/NTV_Turkey_logo.svg/512px-NTV_Turkey_logo.svg.png" group-title="ULUSAL",NTV
-https://dogus.daioncdn.net/ntv/ntv.m3u8
+https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTINF:-1 tvg-id="TRTSpor.tr@SD" tvg-name="TRT SPOR" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/TRT_Spor_logo.svg/512px-TRT_Spor_logo.svg.png" group-title="ULUSAL",TRT SPOR
 https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor
